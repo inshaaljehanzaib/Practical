@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - Book Haven</title>
+    <!-- Bootstrap 5.2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- jQuery 3.x -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c5530;
+            --secondary-color: #6b8e23;
+            --accent-color: #d4af37;
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            color: #333;
+            background-color: #fefefe;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-color) !important;
+        }
+        
+        .card-img-top {
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .price-tag {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .category-filter {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .book-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover, .btn-outline-primary.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .toast {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-book-half me-2"></i><strong>Book Haven</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Books</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="section-title text-center">Our Book Collection</h1>
+                <p class="lead text-center">Discover thousands of titles across all genres to feed your literary appetite</p>
+            </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filter">
+            <h4><i class="bi bi-filter me-2"></i>Filter by Genre</h4>
+            <div class="btn-group flex-wrap" role="group">
+                <button type="button" class="btn btn-outline-primary category-btn active" data-category="all">All Books</button>
+                <button type="button" class="btn btn-outline-primary category-btn" data-category="fiction">Fiction</button>
+                <button type="button" class="btn btn-outline-primary category-btn" data-category="mystery">Mystery</button>
+                <button type="button" class="btn btn-outline-primary category-btn" data-category="fantasy">Fantasy</button>
+                <button type="button" class="btn btn-outline-primary category-btn" data-category="scifi">Sci-Fi</button>
+                <button type="button" class="btn btn-outline-primary category-btn" data-category="romance">Romance</button>
+                <button type="button" class="btn btn-outline-primary category-btn" data-category="nonfiction">Non-Fiction</button>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="row" id="productsGrid">
+            <!-- Book 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="fantasy">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             class="card-img-top" alt="The Shadow Kingdom">
+                        <span class="book-badge">Bestseller</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">The Shadow Kingdom</h5>
+                        <p class="card-text flex-grow-1">An epic fantasy adventure through mystical lands and ancient prophecies that will determine the fate of kingdoms.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$24.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="mystery">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         class="card-img-top" alt="Whispers in the Fog">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Whispers in the Fog</h5>
+                        <p class="card-text flex-grow-1">A gripping mystery set in a small coastal town where dark secrets surface after a local's mysterious disappearance.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$19.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="fiction">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             class="card-img-top" alt="Echoes of Yesterday">
+                        <span class="book-badge">New Release</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Echoes of Yesterday</h5>
+                        <p class="card-text flex-grow-1">A sweeping historical saga spanning generations and continents, exploring love, loss, and resilience.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$27.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="scifi">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1531901599638-a89bb60971a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         class="card-img-top" alt="Starlight Chronicles">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Starlight Chronicles</h5>
+                        <p class="card-text flex-grow-1">A space opera adventure following interstellar explorers as they encounter ancient alien civilizations.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$22.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 5 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="romance">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         class="card-img-top" alt="Hearts Entwined">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Hearts Entwined</h5>
+                        <p class="card-text flex-grow-1">A contemporary romance about second chances and the unexpected paths that lead us to true love.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$16.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 6 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="nonfiction">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             class="card-img-top" alt="The Mind's Landscape">
+                        <span class="book-badge">Award Winner</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">The Mind's Landscape</h5>
+                        <p class="card-text flex-grow-1">A groundbreaking exploration of cognitive science and the mysteries of human consciousness.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$29.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 7 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="fantasy">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         class="card-img-top" alt="Dragon's Legacy">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Dragon's Legacy</h5>
+                        <p class="card-text flex-grow-1">In a world where dragons rule the skies, a young apprentice discovers her hidden magical heritage.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$23.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 8 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="mystery">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         class="card-img-top" alt="The Silent Witness">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">The Silent Witness</h5>
+                        <p class="card-text flex-grow-1">A legal thriller where a rookie attorney takes on a powerful corporation with deadly secrets.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$20.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 9 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="fiction">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             class="card-img-top" alt="The Last Summer">
+                        <span class="book-badge">Book Club Pick</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">The Last Summer</h5>
+                        <p class="card-text flex-grow-1">A coming-of-age story about friendship, first love, and the bittersweet transition to adulthood.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$18.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 10 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="scifi">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         class="card-img-top" alt="Quantum Paradox">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Quantum Paradox</h5>
+                        <p class="card-text flex-grow-1">When a physics experiment goes wrong, scientists find themselves trapped between parallel dimensions.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$25.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 11 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="nonfiction">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                         class="card-img-top" alt="Culinary Journeys">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Culinary Journeys</h5>
+                        <p class="card-text flex-grow-1">A food memoir tracing the author's travels through Asia and the culinary traditions she discovered.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$26.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 12 -->
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-card" data-category="romance">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             class="card-img-top" alt="Love in Bloom">
+                        <span class="book-badge">Bestseller</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Love in Bloom</h5>
+                        <p class="card-text flex-grow-1">A charming romance set in an English countryside garden where two unlikely souls find each other.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <p class="card-text price-tag">$17.99</p>
+                            <button class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shopping Cart Toast -->
+        <div class="toast position-fixed bottom-0 end-0 m-3" id="cartToast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto"><i class="bi bi-cart-check me-2"></i>Book Haven Cart</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Book added to your cart!
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="bi bi-book-half me-2"></i>Book Haven</h5>
+                    <p>Your literary sanctuary since 2005.</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-goodreads"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-white text-decoration-none">Books</a></li>
+                        <li><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="bi bi-geo-alt me-2"></i>123 Literature Lane, Bookville</p>
+                    <p><i class="bi bi-telephone me-2"></i>(555) 123-4567</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@bookhaven.com</p>
+                    <p><i class="bi bi-clock me-2"></i>Mon-Sat: 9am-8pm, Sun: 10am-6pm</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 Book Haven. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Designed with <i class="bi bi-heart-fill text-danger"></i> for book lovers</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.2 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+  
+</body>
+</html>
